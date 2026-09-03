@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "tugas_todo_mapil",
-    "slug": "tugas_todo_mapil",
+    "name": "gootodo",
+    "slug": "gootodo",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
