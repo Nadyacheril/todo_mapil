@@ -34,45 +34,19 @@ A clean, modern, minimalist **Todo List Mobile Application** built with **React 
 
 ## 📁 Project Structure
 
+## 📁 Project Structure (Clean Architecture)
+
 ```text
 tugas_todo_mapil/
-├── app/                         # Expo Router screens
-│   ├── (auth)/
-│   │   ├── _layout.tsx          # Auth stack configuration
-│   │   ├── login.tsx            # Screen 1: Login
-│   │   └── register.tsx         # Screen 2: Register
-│   ├── _layout.tsx              # Root layout & auth session gate
-│   ├── index.tsx                # Screen 3: Home / Todo List
-│   ├── create.tsx               # Screen 4: Create Todo
-│   └── edit/
-│       └── [id].tsx             # Screen 5: Edit & Delete Todo
-├── components/                  # Reusable UI components
-│   ├── ui/
-│   │   ├── CustomButton.tsx     # Reusable button with variants & loading state
-│   │   ├── CustomInput.tsx      # Reusable text input with validation & icons
-│   │   └── Loading.tsx          # Spinner and full-screen loading state
-│   ├── DatePickerModal.tsx      # Cross-platform date picker modal
-│   ├── DateSelector.tsx         # Horizontal scrollable date bar
-│   ├── EmptyState.tsx           # Empty list illustration & messaging
-│   ├── FloatingActionButton.tsx # Bottom-right '+' action button
-│   ├── SearchBar.tsx            # Real-time search input
-│   └── TodoCard.tsx             # Interactive task card with status toggle
-├── constants/
-│   └── colors.ts                # App theme colors and styling tokens
-├── contexts/
-│   └── AuthContext.tsx          # Supabase Auth provider and session listener
-├── lib/
-│   └── supabase.ts              # Supabase client with AsyncStorage & polyfills
-├── supabase/
-│   └── schema.sql               # Ready-to-run database table & RLS policies
-├── types/
-│   ├── database.ts              # Database schema types
-│   └── todo.ts                  # Application interfaces and DTOs
-├── .env.example                 # Environment variables template
-├── .env                         # Local environment variables
-└── SUPABASE_SETUP.md            # Step-by-step Supabase configuration guide
-```
-
+├── app/                         # Screens: Halaman UI aplikasi (Expo Router)
+├── components/                  # UI murni yang reusable (TodoCard, CustomButton, dll)
+├── constants/                   # Nilai statis agar tidak hardcode (colors.ts, theme.ts)
+├── services/                    # 🟢 Kunci Clean Architecture: Komunikasi langsung ke Supabase (authService.ts, todoService.ts)
+├── store/                       # 🟢 State Management: Logika Zustand (useTodoStore.ts, useThemeStore.ts)
+├── lib/                         # Konfigurasi client Supabase
+├── types/                       # TypeScript interfaces/DTOs
+├── supabase/                    # Schema database SQL
+└── .env                         # Environment variables
 ---
 
 ## 🚀 Getting Started
